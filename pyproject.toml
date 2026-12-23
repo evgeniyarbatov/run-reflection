@@ -54,3 +54,6 @@ warn_unused_ignores = true
 [[tool.mypy.overrides]]
 module = "geopy.*"
 ignore_missing_imports = true
+
+[tool.vulture]
+ignore_names = ["event", "addressdetails", "language"]
