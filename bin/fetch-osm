@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+	echo "Usage: fetch-osm URL [URL...]" >&2
+	echo "Env: OSM_CACHE_DIR (default: \$HOME/.cache/osm), OSM_MAX_AGE_DAYS (default: 7)" >&2
+	exit 1
+}
+
+[[ $# -ge 1 ]] || usage
+
+CACHE_DIR="${OSM_CACHE_DIR:-$HOME/.cache/osm}"
+MAX_AGE_DAYS="${OSM_MAX_AGE_DAYS:-7}"
+mkdir -p "$CACHE_DIR"
+
+fetch_one() {
+	local url="$1"
+	local filename dest stamp tmp
+
+	filename=$(basename "$url")
+	dest="$CACHE_DIR/$filename"
+	stamp="$dest.fetched"
+	tmp="$dest.partial.$$"
+
+	if [[ -f "$dest" && -f "$stamp" ]]; then
+		if find "$stamp" -mtime "-${MAX_AGE_DAYS}" 2>/dev/null | grep -q .; then
+			echo "OSM cache fresh: $dest (fetched $(cat "$stamp"))"
+			return 0
+		fi
+		echo "OSM cache stale (>${MAX_AGE_DAYS}d): $dest (fetched $(cat "$stamp"))"
+	else
+		echo "OSM cache miss: $dest"
+	fi
+
+	echo "Downloading $url ..."
+	if command -v curl >/dev/null 2>&1; then
+		curl -fsSL -o "$tmp" "$url"
+	elif command -v wget >/dev/null 2>&1; then
+		wget -q -O "$tmp" "$url"
+	else
+		echo "Need curl or wget" >&2
+		rm -f "$tmp"
+		exit 1
+	fi
+
+	mv "$tmp" "$dest"
+	date -u +%Y-%m-%dT%H:%M:%SZ | tee "$stamp" >/dev/null
+	echo "Saved $dest (fetched $(cat "$stamp"))"
+}
+
+for url in "$@"; do
+	fetch_one "$url"
+done
