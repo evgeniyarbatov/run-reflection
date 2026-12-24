@@ -3,9 +3,11 @@ name = "run-reflection"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
+    "astral>=3.2",
     "boto3",
     "crewai",
     "defusedxml>=0.7.1",
+    "fitdecode>=0.11.0",
     "geopy",
     "google-genai",
     "litellm",
@@ -52,5 +54,5 @@ warn_return_any = true
 warn_unused_ignores = true
 
 [[tool.mypy.overrides]]
-module = "geopy.*"
+module = ["geopy.*", "fitdecode.*"]
 ignore_missing_imports = true

@@ -60,6 +60,28 @@ reflect: analyze
 
 all: reflect
 
+SCENERY_EXTRACTS ?= $(OSM_DIR)/singapore.osm.pbf $(wildcard $(DATA_ROOT)/geo-stack/clip/*.osm.pbf)
+
+backfill-setup: setup
+	@mkdir -p $(DATA_DIR)/reference
+	@curl -sSfL -o $(DATA_DIR)/reference/cities15000.zip https://download.geonames.org/export/dump/cities15000.zip
+	@unzip -oq $(DATA_DIR)/reference/cities15000.zip -d $(DATA_DIR)/reference
+	@curl -sSfL -o $(DATA_DIR)/reference/countryInfo.txt https://download.geonames.org/export/dump/countryInfo.txt
+	@scripts/backfill/build_scenery.sh $(OSM_DIR)/scenery $(SCENERY_EXTRACTS)
+
+backfill-facts: setup
+	@uv run python -m scripts.backfill.tracks
+	@uv run python -m scripts.backfill.facts
+
+backfill-pilot: backfill-facts
+	@uv run python -m scripts.backfill.write --pilot 12
+	@uv run python -m scripts.backfill.wiki
+
+# Resumable: notes already written are kept.
+backfill: backfill-facts
+	@uv run python -m scripts.backfill.write
+	@uv run python -m scripts.backfill.wiki
+
 test: setup
 	@uv run python -m pytest
 
@@ -74,6 +96,9 @@ help:
 	@echo "make         - drop GPX in $(DATA_DIR)/raw, then this (analyze + reflect → $(JOURNAL_DIR))"
 	@echo "analyze      - enrichment pipeline only"
 	@echo "reflect      - analyze + journal reflection"
+	@echo "backfill-setup - place names and scenery for the backfill (once)"
+	@echo "backfill-pilot - 12 sample notes from the Strava export"
+	@echo "backfill     - notes for every exported run → $(DATA_DIR)/wiki"
 	@echo "setup        - uv sync --dev"
 	@echo "system-deps  - brew install osmfilter (osmconvert) if missing"
 	@echo "city         - build city OSM extract from country extract"
@@ -81,4 +106,4 @@ help:
 	@echo "deploy       - test + terraform apply"
 	@echo "lock         - refresh uv.lock"
 
-.PHONY: all setup system-deps city analyze reflect test deploy lock help
+.PHONY: all backfill backfill-setup backfill-facts backfill-pilot setup system-deps city analyze reflect test deploy lock help
