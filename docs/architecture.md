@@ -26,13 +26,13 @@ Orchestration lives in the `Makefile`. Bare `make` runs the full chain (enrichme
 3. **Anti-quantization.** Weather, traffic, distance, and duration are translated into words before reaching LLM prompts. Raw numbers are deliberately kept out of most prompt context.
 4. **Private by default.** Output is a personal journal, not audience-facing copy.
 
-See `ROADMAP.md` for the longer-term vision.
+See [ROADMAP.md](../ROADMAP.md) for the longer-term vision.
 
 ## Data directories
 
 | Path | Role | Committed |
 |------|------|-----------|
-| `data/raw/` | Input GPX exports | Sample files only; rest gitignored |
+| `data/raw/` | Input GPX exports | One synthetic sample; the rest is gitignored |
 | `data/activities/` | Enriched activity JSON (working state) | Gitignored |
 | `journal/` | Final reflections | Gitignored |
 | `osm/` | Country PBF, city clip, boundary polygons | Polygons only; extracts gitignored |
