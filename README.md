@@ -23,6 +23,17 @@ make
 # → $DATA_DIR/journal/YYYY-MM-DD.md (default: ~/Documents/data/run-reflection/journal)
 ```
 
+### Backfill past runs from GPS alone
+
+```bash
+make backfill-setup   # once: place names and scenery
+make backfill-pilot   # 12 sample notes
+make backfill         # every run in the Strava export; safe to stop and resume
+# → $DATA_DIR/wiki, in GitHub wiki format
+```
+
+Pages are meant to be publishable: see [the privacy rules](docs/backfill.md#privacy).
+
 `make` runs the full pipeline: parse GPX, enrich (weather, traffic, uniqueness, context, POI), then write the journal reflection. Steps are idempotent — re-running is safe.
 
 Generated/enriched data and the journal are written outside the repo, under `DATA_DIR` (default `$DATA_ROOT/run-reflection`, `DATA_ROOT` default `~/Documents/data`). Override per-run with `make <target> DATA_ROOT=/path/to/shared` or `make <target> DATA_DIR=/tmp/run-42`.
