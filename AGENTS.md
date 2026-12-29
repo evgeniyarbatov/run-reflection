@@ -38,7 +38,7 @@ One-time OSM setup: `make country && make city`. Override city: `make city BOUND
 
 - Python 3.12, virtual env at `.venv/` via `uv` (`make setup` / `uv sync --dev`)
 - Dependencies in `pyproject.toml` / `uv.lock`
-- Tests: `make test` (pytest in `tests/`)
+- Tests: `make test` (pytest in `tests/`; fails if coverage drops)
 
 ## Design principles (when editing prompts or pipeline logic)
 

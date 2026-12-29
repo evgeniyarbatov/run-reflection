@@ -49,7 +49,8 @@ reflect: analyze
 all: reflect
 
 test: setup
-	@uv run python -m pytest
+	@uv run coverage run -m pytest
+	@uv run coverage report
 
 deploy: test
 	@cd $(TERRAFORM_DIR) && terraform init -input=false && terraform apply -auto-approve

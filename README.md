@@ -44,5 +44,5 @@ First-time setup also needs Ollama models, AWS/Terraform for weather/traffic con
 | `make reflect` | Analyze + journal reflection |
 | `make setup` | Create venv and install dependencies |
 | `make country` / `make city` | One-time OSM setup |
-| `make test` | Run pytest |
+| `make test` | Run pytest and check coverage |
 | `make deploy` | Run tests, then `terraform apply` |

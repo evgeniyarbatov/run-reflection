@@ -19,4 +19,6 @@ jobs:
       - name: Lint
         run: uvx ruff@0.11.0 check .
       - name: Test
-        run: uv run --frozen python -m pytest
+        run: |
+          uv run --frozen coverage run -m pytest
+          uv run --frozen coverage report
