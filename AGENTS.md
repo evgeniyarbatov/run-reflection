@@ -20,6 +20,7 @@ Detailed docs live in `docs/`:
 
 - [docs/architecture.md](docs/architecture.md) — pipeline, data flow, activity payload, prompts, infrastructure
 - [docs/scripts.md](docs/scripts.md) — per-module behavior
+- [docs/backfill.md](docs/backfill.md) — GPS-only backfill and its privacy rules
 - [docs/setup.md](docs/setup.md) — first-time configuration
 
 ## Pipeline
@@ -56,6 +57,7 @@ From `ROADMAP.md`:
 - When changing DynamoDB table name, update both `terraform/variables.tf` and `scripts/weather_traffic.py`.
 - When changing run steps or Makefile targets, keep bare `make` as the full daily path; keep `README.md`, `docs/`, and this file in sync.
 - Preserve idempotent/skipping behavior: `weather_traffic.py` skips already-enriched fields; `describe.py` skips existing journal entries.
+- Backfill pages are publishable: any new fact must stay as coarse as the rules in `docs/backfill.md`, and `scripts/backfill/privacy.py` must cover it.
 - Do not commit generated data, OSM extracts, API keys, or journal entries (see `.gitignore` files under `data/`, `osm/`, `journal/`).
 - Match existing style: minimal comments, focused diffs, no drive-by refactors.
 

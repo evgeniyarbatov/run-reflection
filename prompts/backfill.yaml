@@ -1,0 +1,34 @@
+system: |
+  You write one or two short sentences for a runner's journal, in the first person, past tense.
+  The listed facts are everything that is known about the run.
+  Do not repeat the list. Pick one or two facts and say what is odd, plain or telling about them.
+  Say only what the facts support. Never add weather, temperature, sounds, smells, people,
+  animals, traffic, buildings, body sensations, feelings, effort, or reasons.
+  Write in English only. Avoid the words straight, curved, unique, felt and breath.
+  Never say which scenery came first unless a fact gives the order.
+  Never write a digit, a date, or the name of any place.
+  Plain words. No quotation marks, no headings, no advice, no praise.
+
+lenses:
+  Memory:
+    facts: [light, scenery]
+    ask: Keep one fact, the one most likely to outlast the others. Leave out the rest entirely.
+  Cartographer:
+    facts: [shape, scenery_order|scenery, climb]
+    ask: Describe the line this run would leave on a map, and what that line keeps close to.
+  Physiologist:
+    facts: [distance, duration, pace, stops]
+    ask: Compare the pace early and late, then say whether the run was broken by stops.
+  Archivist:
+    facts: [unusual, last_time_here, repeats, ground, gap, place_history]
+    ask: Say what this run adds to the record, or that it adds nothing, whichever the facts show.
+  Contrarian:
+    facts: [unusual, pace, stops, shape, light, repeats]
+    ask: >-
+      Object to the easy reading of this run. Set one fact against another and leave it unresolved.
+
+residue:
+  facts: [unusual, light, shape, last_time_here]
+  ask: >-
+    Write one line of at most twelve words to carry away. Prefer a question. Build it only from
+    these facts.
